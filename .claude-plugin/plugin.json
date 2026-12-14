@@ -1,0 +1,16 @@
+{
+  "name": "toi-uu-token-muc2",
+  "version": "0.2.4",
+  "description": "Tối ưu token Mức 2 — bớt phải canh Claude từng bước (gói Pro trở lên, cài thêm sau Mức 1). Móc chạy ngoài model (0 token, tắt riêng từng phần): ① sổ nhắc việc (nói 1 lần, tới hạn máy nhắc khi mở Claude) · ② chỉ hỏi câu không quay lại được, câu khác Claude tự chọn rồi tối báo · ③ điều khiển từ điện thoại (/remote-control) · ④ tổng kết 1 tin/ngày, trả lời \"1A 2B\" là xong · ⑤ tuỳ chọn nhiều làn (mặc định TẮT) · ⑥ luật nói 1 lần (\"từ nay …\") ghi vào luật chung, mọi dự án cùng theo · khảo sát máy: nên mở tối đa mấy việc Claude. Lệnh: /toi-uu-token-muc2:bat-dau. Đặt TOI_UU_TOKEN_LANG=en để hiện tiếng Anh.",
+  "author": {
+    "name": "toi-uu-token"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "reminders",
+    "remote-control",
+    "daily-summary",
+    "beginners"
+  ]
+}

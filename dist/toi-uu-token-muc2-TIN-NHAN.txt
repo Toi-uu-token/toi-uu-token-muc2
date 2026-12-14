@@ -1,0 +1,9 @@
+Gửi bạn gói "Tối ưu token Mức 2" cho Claude (gói Pro trở lên, cài trên máy tính, cần Mức 1 cài trước): tải file toi-uu-token-muc2-CAI-DAT.txt kèm theo về máy, mở app Claude → tab Code, rồi chép NGUYÊN tin nhắn này dán vào và gửi.
+
+Cài giúp tôi gói "Tối ưu token Mức 2". File cài tên bắt đầu bằng toi-uu-token-muc2-CAI-DAT, thường ở thư mục Tải về (Downloads) hoặc Zalo Received Files — không thấy thì tìm trong thư mục nhà, lấy file mới nhất. CHƯA cài gì cho tới khi tôi gõ "ok":
+1. Bạn đang chạy trên máy tính của tôi hay máy chủ Cloud? Nếu Cloud → dừng, bảo tôi mở app Claude trên máy tính → tab Code → chọn Local rồi dán lại tin này.
+2. Soi an toàn, KHÔNG chạy file: giải nén phần sau dòng __GOI__ ra một thư mục tạm, đọc các script. Báo 3 dòng: có gọi mạng không · có xoá/sửa file ngoài các chỗ của gói (~/.claude, ~/.toi-uu-token-muc2, thư mục tạm) không · có đụng mật khẩu, khoá bí mật không.
+3. Kiểm máy đã có Mức 1 chưa (thư mục ~/.toi-uu-token). Chưa có → dừng, bảo tôi cài Mức 1 trước.
+4. Tóm tắt tối đa 5 dòng rồi chờ. Tôi gõ "ok" → chạy file bằng bash, báo kết quả, rồi làm luôn theo ~/.toi-uu-token-muc2/commands/bat-dau.md (chỗ ${CLAUDE_PLUGIN_ROOT} là ~/.toi-uu-token-muc2).
+
+Claude sẽ xin phép vài lần (nút Allow / Cho phép) — cứ bấm cho phép.

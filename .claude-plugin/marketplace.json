@@ -1,0 +1,16 @@
+{
+  "name": "toi-uu-token-muc2",
+  "owner": {
+    "name": "toi-uu-token"
+  },
+  "metadata": {
+    "description": "Chợ plugin cho gói Tối ưu token Mức 2."
+  },
+  "plugins": [
+    {
+      "name": "toi-uu-token-muc2",
+      "source": "./",
+      "description": "Mức 2: sổ nhắc việc · hỏi gom 1 lần · điều khiển từ điện thoại · tổng kết 1 tin/ngày · (tuỳ chọn) nhiều làn."
+    }
+  ]
+}
