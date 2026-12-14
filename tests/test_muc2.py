@@ -3,6 +3,7 @@ import re
 """Tự kiểm Mức 2 — chạy: python3 -m pytest tests -q  hoặc  python3 tests/test_muc2.py
 Mọi ca dùng HOME giả + thư mục dữ liệu tạm; không đụng ~/.claude thật, không gọi mạng."""
 import json
+import time
 import os
 import shutil
 import subprocess
@@ -252,6 +253,55 @@ class DienThoai(Nen):
         self.assertIn('SendUserFile', c)
         self.assertEqual(len(c.splitlines()), 2)
 
+
+
+# ---------------------------------------------------------------- tin ngày thứ 7 (Mức 3 + ủng hộ)
+class Ngay7(Nen):
+    def tuoi(self, ngay, ten='cai-luc'):
+        f = os.path.join(self.data, ten)
+        t = time.time() - ngay * 86400
+        os.utime(f, (t, t))
+
+    def test_lan_dau_ghi_moc_im_lang(self):
+        self.assertEqual(self.start(), '')
+        self.assertTrue(os.path.exists(os.path.join(self.data, 'cai-luc')))
+
+    def test_chua_7_ngay_im(self):
+        self.start(); self.tuoi(6)
+        self.assertEqual(self.start(), '')
+
+    def test_ngay_7_hien_1_lan(self):
+        self.start(); self.tuoi(7.1)
+        c = self.ctx(self.start())
+        self.assertIn('Mức 3', c); self.assertIn('vietqr.jpg', c); self.assertIn('word for word', c)
+        self.assertEqual(self.start(), '')
+
+    def test_resume_clear_khong_hien(self):
+        self.start(); self.tuoi(8)
+        self.assertEqual(self.start(source='resume'), '')
+        self.assertEqual(self.start(source='clear'), '')
+        self.assertIn('Mức 3', self.ctx(self.start()))
+
+    def test_tat_ung_ho_va_tat_ca_tin(self):
+        self.start(); self.tuoi(8)
+        self.assertEqual(self.start(TOI_UU_TOKEN_NO_DAY7='1'), '')
+        c = self.ctx(self.start(TOI_UU_TOKEN_NO_DONATE='1'))
+        self.assertIn('Mức 3', c); self.assertNotIn('vietqr', c)
+
+    def test_muc1_vua_hien_thi_hoan_sang_hom_sau(self):
+        self.start(); self.tuoi(8)
+        m1 = os.path.join(self.cfg, 'toi-uu-token')
+        os.makedirs(m1, exist_ok=True)
+        open(os.path.join(m1, 'day7-shown'), 'w').write('1')
+        self.assertEqual(self.start(), '')
+        t = time.time() - 2 * 86400
+        os.utime(os.path.join(m1, 'day7-shown'), (t, t))
+        self.assertIn('Mức 3', self.ctx(self.start()))
+
+    def test_tieng_anh(self):
+        self.start(); self.tuoi(8)
+        c = self.ctx(self.start(TOI_UU_TOKEN_LANG='en'))
+        self.assertIn('Level 3', c); self.assertNotIn('Mức 3 (', c)
 
 # ---------------------------------------------------------------- ④ tổng kết 1 tin/ngày
 class LuatMotLan(Nen):

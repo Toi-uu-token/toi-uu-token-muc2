@@ -108,6 +108,7 @@ def kiem_du_moc(files):
         refs = set(re.findall(r'hooks/([\w-]+\.py)', f.read()))
     can = {'hooks/' + r for r in refs} | {'hooks/_chung.py', 'tools/muc2.py', 'tools/uninstall.sh',
                                           'tests/test_muc2.py', '.claude-plugin/plugin.json'}
+    can |= {'hooks/' + f for f in os.listdir(os.path.join(ROOT, 'hooks')) if f.endswith('.py')}  # cả module import (0.2.5 lỡ quên _ngay7.py)
     thieu = sorted(can - set(files))
     if thieu:
         sys.exit('THIẾU trong gói (chưa git add?): ' + ', '.join(thieu))

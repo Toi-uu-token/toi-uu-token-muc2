@@ -3,6 +3,7 @@
 
 Gom 4 phần vào 1 khối ≤15 dòng (không tính bàn giao riêng của bếp):
   ⑤ nhiều làn (nếu bật) · ③ chế độ điện thoại (nếu bật) · ① việc đến hạn trong sổ · ④ tổng kết ngày (1 lần/ngày).
+  Kèm (ngoài trần 15 dòng): tin cảm ơn ngày thứ 7 — 1 lần duy nhất (_ngay7.py).
 Không bao giờ chặn, lỗi gì cũng thoát 0. Tắt: TOI_UU_TOKEN_OFF=1 · TOI_UU_TOKEN_NO_MUC2=1 · từng phần xem README.
 """
 import os
@@ -128,6 +129,14 @@ def main():
                 bao.append(vi('tổng kết ' + (nhan or 'hôm nay').strip(), 'daily summary'))
             elif nhan:  # hôm qua không có phiên nào → khỏi soát lại lần sau
                 tk.danh_dau_da_in(ngay)
+
+    try:
+        import _ngay7
+        n7 = _ngay7.can_hien(nguon)
+        if n7:
+            sau.append(n7)
+    except Exception:
+        pass
 
     dong = dong[:TOI_DA_DONG]
     if not dong and not sau:

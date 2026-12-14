@@ -152,5 +152,7 @@ token).
 
 - Điện thoại: máy tính phải bật và thức suốt lúc bạn điều khiển từ xa.
 - Windows: dùng qua WSL (khoá file chống ghi trùng cần Mac/Linux/WSL).
-- Chưa có Mức 3 trong gói này.
+- Ngày thứ 7 sau khi cài, máy hiện 1 tin cảm ơn duy nhất: giới thiệu Mức 3 (đang làm) + dòng ủng hộ tuỳ hỉ (VietQR).
+  Tắt cả tin: `TOI_UU_TOKEN_NO_DAY7=1` · chỉ bỏ dòng ủng hộ: `TOI_UU_TOKEN_NO_DONATE=1`. Mức 1 vừa hiện tin của nó thì Mức 2 đợi hôm sau.
+- Mức 3 chưa phát hành; ra sẽ đăng ở https://github.com/Toi-uu-token.
 - Tự kiểm: `python3 -m pytest tests -q` (hoặc `python3 tests/test_muc2.py`).
