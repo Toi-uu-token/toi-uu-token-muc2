@@ -440,7 +440,7 @@ class TongKet(Nen):
         self.assertEqual(self.m2('cai', 'gio', '25:00', ok=False).returncode, 1)
 
 
-# ---------------------------------------------------------------- ⑤ nhiều làn (tuỳ chọn)
+# ---------------------------------------------------------------- ⑥ nhiều làn (tuỳ chọn)
 class NhieuLan(Nen):
     def edit(self, sid, path):
         return self.hook('giu_file.py', {'session_id': sid, 'hook_event_name': 'PreToolUse', 'tool_name': 'Edit',
@@ -596,6 +596,25 @@ class BoCai(Nen):
         self.assertIn('Mức 1', r.stdout)
         self.assertFalse(os.path.exists(os.path.join(self.home, '.toi-uu-token-muc2')))
         self.assertFalse(os.path.exists(self.log))
+
+    def test_python_gia_cua_mac_dung_0_ghi(self):  # Mac chưa có Command Line Tools: python3 có tên nhưng không chạy
+        os.makedirs(os.path.join(self.home, '.toi-uu-token', 'hooks'))
+        with open(os.path.join(self.bin, 'python3'), 'w') as f:
+            f.write('#!/bin/sh\nexit 1\n')
+        os.chmod(os.path.join(self.bin, 'python3'), 0o755)
+        r = self.chay('bash', self.file_cai)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('Command Line Tools', r.stdout)
+        self.assertFalse(os.path.exists(os.path.join(self.home, '.toi-uu-token-muc2')))
+        self.assertFalse(os.path.exists(self.log))
+
+    def test_muc1_cai_bang_plugin_van_nhan(self):  # Duet 16/12 ②: không có ~/.toi-uu-token nhưng có plugin
+        os.makedirs(self.cfg, exist_ok=True)
+        with open(os.path.join(self.cfg, 'settings.json'), 'w') as f:
+            json.dump({'enabledPlugins': {'toi-uu-token@toi-uu-token': True}}, f)
+        r = self.chay('bash', self.file_cai)
+        self.assertNotEqual(r.returncode, 3, r.stdout + r.stderr)
+        self.assertNotIn('Chưa thấy Tối ưu token Mức 1', r.stdout)
 
     def test_cloud_tu_choi(self):
         os.makedirs(os.path.join(self.home, '.toi-uu-token', 'hooks'))

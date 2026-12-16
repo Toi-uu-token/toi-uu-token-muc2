@@ -1,4 +1,4 @@
-"""Mức 2 ⑤ (tuỳ chọn, mặc định TẮT) Nhiều làn: 2–5 cửa sổ Claude cùng lúc, mỗi cửa sổ 1 "bếp".
+"""Mức 2 ⑥ (tuỳ chọn, mặc định TẮT) Nhiều làn: 2–5 cửa sổ Claude cùng lúc, mỗi cửa sổ 1 "bếp".
 
 Sổ `nhieu_lan.json`:
   phien     {session_id: {lan, cwd, luc}}        cửa sổ nào là bếp nào, lần cuối hoạt động

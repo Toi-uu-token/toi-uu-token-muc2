@@ -34,7 +34,8 @@ if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
   say "   Cài trên máy tính: mở app Claude → tab Code → chọn Local, rồi dán lại tin nhắn cài."
   exit 2
 fi
-command -v python3 >/dev/null || { say "❌ Máy chưa có python3. macOS: chạy  xcode-select --install  rồi cài lại."; exit 1; }
+# macOS chưa có Command Line Tools: /usr/bin/python3 là bản giả (chỉ bật hộp hỏi cài) → command -v vẫn qua; phải chạy thử.
+python3 -c 'import sys' >/dev/null 2>&1 || { say "❌ Máy chưa có python3 chạy được. Mac: nếu hiện hộp hỏi cài Command Line Tools → bấm Cài (Install), chờ xong rồi cài lại (hoặc chạy  xcode-select --install )."; exit 1; }
 # Mức 2 cài THÊM trên Mức 1 (Mức 1 lo đọc file lớn, bàn giao, khung 5 giờ…). Chưa có Mức 1 → dừng, 0 ghi.
 if [ ! -d "$HOME/.toi-uu-token" ] && ! grep -q '"toi-uu-token@' "$CFG/settings.json" 2>/dev/null; then
   say "❌ Chưa thấy Tối ưu token Mức 1 trên máy này. Cài Mức 1 trước (file toi-uu-token-CAI-DAT.txt), rồi cài lại Mức 2."

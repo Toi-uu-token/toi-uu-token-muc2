@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mức 2 ⑤ (tuỳ chọn, mặc định TẮT) — móc PreToolUse cho Edit|Write|MultiEdit|NotebookEdit.
+"""Mức 2 ⑥ (tuỳ chọn, mặc định TẮT) — móc PreToolUse cho Edit|Write|MultiEdit|NotebookEdit.
 
 Bật nhiều làn: cửa sổ nào sửa file trước thì GIỮ file đó; cửa sổ khác định sửa cùng file → từ chối lệnh sửa đó
 (chỉ lệnh sửa của Claude, không chặn người dùng) kèm lý do. Giữ tự hết khi cửa sổ kia đóng/clear, hoặc sau

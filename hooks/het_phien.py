@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mức 2 ⑤ — móc SessionEnd: cửa sổ đóng hoặc /clear → nhả mọi file nó đang giữ (nhiều làn). 0 byte đầu ra.
+"""Mức 2 ⑥ — móc SessionEnd: cửa sổ đóng hoặc /clear → nhả mọi file nó đang giữ (nhiều làn). 0 byte đầu ra.
 Chạy cả khi nhiều làn vừa bị tắt (miễn còn sổ nhieu_lan.json) để không bỏ sót file bị giữ."""
 import os
 import sys

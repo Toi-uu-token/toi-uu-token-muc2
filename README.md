@@ -9,13 +9,15 @@ Terminal). **Cần cài Mức 1 trước.** Mọi phần chạy ngoài model →
 
 ## Cài 1 câu
 
-Tải file [`toi-uu-token-muc2-CAI-DAT.txt`](https://github.com/Toi-uu-token/toi-uu-token-muc2/raw/main/dist/toi-uu-token-muc2-CAI-DAT.txt) về máy (cần Mức 1 trước: [toi-uu-token](https://github.com/Toi-uu-token/toi-uu-token)), mở app Claude → tab **Code**, chép nguyên câu dưới dán vào và gửi:
+Tải file [`toi-uu-token-muc2-CAI-DAT.txt`](https://github.com/Toi-uu-token/toi-uu-token-muc2/raw/main/dist/toi-uu-token-muc2-CAI-DAT.txt) về máy (cần Mức 1 trước: [toi-uu-token](https://github.com/Toi-uu-token/toi-uu-token)), mở app Claude → tab **Code** → chọn **Local** và một thư mục bất kỳ, chép nguyên câu dưới dán vào và gửi.
+Bấm link mà thấy trang toàn chữ → chuột phải → **Lưu thành (Save As)** vào thư mục Tải về. Mac hiện hộp hỏi cài
+**Command Line Tools** → bấm **Cài (Install)**, chờ xong rồi gửi lại câu.
 
 ```
 Cài giúp tôi gói "Tối ưu token Mức 2". File cài tên bắt đầu bằng toi-uu-token-muc2-CAI-DAT, thường ở thư mục Tải về (Downloads) hoặc Zalo Received Files — không thấy thì tìm trong thư mục nhà, lấy file mới nhất. CHƯA cài gì cho tới khi tôi gõ "ok":
 1. Bạn đang chạy trên máy tính của tôi hay máy chủ Cloud? Nếu Cloud → dừng, bảo tôi mở app Claude trên máy tính → tab Code → chọn Local rồi dán lại tin này.
 2. Soi an toàn, KHÔNG chạy file: giải nén phần sau dòng __GOI__ ra một thư mục tạm, đọc các script. Báo 3 dòng: có gọi mạng không · có xoá/sửa file ngoài các chỗ của gói (~/.claude, ~/.toi-uu-token-muc2, thư mục tạm) không · có đụng mật khẩu, khoá bí mật không.
-3. Kiểm máy đã có Mức 1 chưa (thư mục ~/.toi-uu-token). Chưa có → dừng, bảo tôi cài Mức 1 trước.
+3. Kiểm máy đã có Mức 1 chưa: thư mục ~/.toi-uu-token HOẶC plugin toi-uu-token trong ~/.claude/settings.json (cài bằng /plugin). Chưa có cả hai → dừng, bảo tôi cài Mức 1 trước.
 4. Tóm tắt tối đa 5 dòng rồi chờ. Tôi gõ "ok" → chạy file bằng bash, báo kết quả, rồi làm luôn theo ~/.toi-uu-token-muc2/commands/bat-dau.md (chỗ ${CLAUDE_PLUGIN_ROOT} là ~/.toi-uu-token-muc2).
 ```
 
@@ -76,14 +78,14 @@ Lần đầu mở Claude sau 21:00 (đổi được), máy tự gom 1 tin (0 tok
 - Hôm đó không làm gì → không có tin nào (không làm phiền).
 - **Với bạn:** 1 tin thay cho việc phải hỏi "hôm nay làm tới đâu rồi?", mọi việc chờ bạn quyết nằm chung 1 chỗ.
 
-### ⑥ Luật nói 1 lần — mọi dự án cùng theo
+### ⑤ Luật nói 1 lần — mọi dự án cùng theo
 Bạn nhắn "từ nay …", "lần sau nhớ …", "luôn luôn …" (hoặc "from now on", "always") → máy nhắc Claude ghi luật đó
 vào file luật CHUNG `~/.claude/CLAUDE.md` (mục "Luật bạn dặn (Mức 2)"), không chỉ vào dự án đang mở.
 
 - Ví dụ: ở dự án A bạn nói "từ nay trả lời ngắn" → sang dự án B, Claude cũng trả lời ngắn; không phải dặn lại.
 - Luật chỉ đúng cho 1 dự án → Claude ghi vào CLAUDE.md của dự án đó. Claude báo lại 1 dòng "Đã ghi luật: …".
 
-## ⑤ Tuỳ chọn: nhiều làn (mặc định TẮT)
+## ⑥ Tuỳ chọn: nhiều làn (mặc định TẮT)
 
 Mở 2–5 cửa sổ Claude cùng lúc, mỗi cửa sổ làm 1 việc (gọi là "Bếp 1", "Bếp 2"…). Máy ghi cửa sổ nào đang sửa file nào:
 Bếp 2 định sửa file Bếp 1 đang sửa → máy chặn lệnh sửa đó và bảo Bếp 2 làm phần khác. Mỗi bếp ghi bàn giao riêng
@@ -111,8 +113,8 @@ Nói với Claude (Claude tự chạy lệnh), có hiệu lực từ tin/phiên 
 | ② Hỏi gom | "tắt hỏi gom" | `TOI_UU_TOKEN_NO_HOIGOM=1` |
 | ③ Điện thoại | "tắt chế độ điện thoại" | `TOI_UU_TOKEN_NO_DIENTHOAI=1` |
 | ④ Tổng kết | "tắt tổng kết" · đổi giờ: "tổng kết lúc 20:00" | `TOI_UU_TOKEN_NO_TONGKET=1` |
-| ⑤ Nhiều làn | "tắt nhiều làn" | `TOI_UU_TOKEN_NO_NHIEULAN=1` |
-| ⑥ Luật nói 1 lần | "tắt luật nói 1 lần" | `TOI_UU_TOKEN_NO_LUAT=1` |
+| ⑤ Luật nói 1 lần | "tắt luật nói 1 lần" | `TOI_UU_TOKEN_NO_LUAT=1` |
+| ⑥ Nhiều làn | "tắt nhiều làn" | `TOI_UU_TOKEN_NO_NHIEULAN=1` |
 | Cả Mức 2 | — | `TOI_UU_TOKEN_NO_MUC2=1` (`TOI_UU_TOKEN_OFF=1` tắt cả Mức 1 lẫn 2) |
 
 Xem đang bật gì: nói "Mức 2 đang bật gì". Chữ tiếng Anh: `TOI_UU_TOKEN_LANG=en`. Tin dài bao nhiêu thì nhắc hỏi gom:

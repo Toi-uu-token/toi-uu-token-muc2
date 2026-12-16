@@ -2,7 +2,7 @@
 """Mức 2 — móc SessionStart (startup|resume|clear). 0 token model; không có gì để báo → 0 byte.
 
 Gom 4 phần vào 1 khối ≤15 dòng (không tính bàn giao riêng của bếp):
-  ⑤ nhiều làn (nếu bật) · ③ chế độ điện thoại (nếu bật) · ① việc đến hạn trong sổ · ④ tổng kết ngày (1 lần/ngày).
+  ⑥ nhiều làn (nếu bật) · ③ chế độ điện thoại (nếu bật) · ① việc đến hạn trong sổ · ④ tổng kết ngày (1 lần/ngày).
   Kèm (ngoài trần 15 dòng): tin cảm ơn ngày thứ 7 — 1 lần duy nhất (_ngay7.py).
 Không bao giờ chặn, lỗi gì cũng thoát 0. Tắt: TOI_UU_TOKEN_OFF=1 · TOI_UU_TOKEN_NO_MUC2=1 · từng phần xem README.
 """

@@ -5,7 +5,7 @@
   ① Tin có "nhắc tôi / hẹn ngày / remind me" → 1 dòng: tính ngày rồi ghi sổ.
   ② Tin dài ≥150 ký tự (TOI_UU_TOKEN_RESTATE_CHARS) → khối "hỏi gom" 4 dòng (đầu việc CHỈ hỏi câu không quay lại
      được; câu làm lại được → tự chọn + ghi cho tổng kết; mở đầu bằng 3 dòng ⚡ ✂️ ⚖️; ghi việc xong/dở).
-  ⑥ Tin có "từ nay / từ giờ / lần sau / luôn luôn / from now on / always" → 1 dòng: ghi luật vào CLAUDE.md
+  ⑤ Tin có "từ nay / từ giờ / lần sau / luôn luôn / from now on / always" → 1 dòng: ghi luật vào CLAUDE.md
      CHUNG (~/.claude) để mọi dự án cùng theo, không chỉ dự án đang mở.
 Tin ngắn ("ok", "tiếp"), lệnh "/…", "!…", "<…" → 0 byte.
 """
